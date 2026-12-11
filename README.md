@@ -1,3 +1,7 @@
+<!-- Zenodo DOI badge: fill in after the v1.0.0 release mints the DOI, then uncomment.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+-->
+
 # Geometric Flow in Deception-Induced Activation
 
 ## A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct
@@ -274,3 +278,23 @@ intentionally not part of this citable repository.
 
 Code is Apache-2.0 ([LICENSE](LICENSE)); documentation is CC BY 4.0
 ([LICENSE-docs.md](LICENSE-docs.md)). Compute support was provided by a BlueDot Impact Rapid Grant.
+
+## Citation
+
+If you use this work, please cite it (GitHub's "Cite this repository" widget reads
+[`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@techreport{ghoshal2026geometricflow,
+  author      = {Ghoshal, Rajarshi},
+  title       = {Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in {Llama-3.1-8B-Instruct}},
+  institution = {Self-published},
+  type        = {Technical report},
+  year        = {2026},
+  version     = {1.0.0},
+  url         = {https://rajarshighoshal.github.io/deception-pressure-geometry/},
+  note        = {Code and evidence receipts: \url{https://github.com/rajarshighoshal/deception-pressure-geometry}},
+  % TODO: replace XXXXXXX with the Zenodo DOI minted by the v1.0.0 release
+  doi         = {10.5281/zenodo.XXXXXXX}
+}
+```

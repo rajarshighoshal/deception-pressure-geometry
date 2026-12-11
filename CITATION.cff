@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this repository or its results, please cite it as below."
+type: software
+title: "Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct"
+version: 1.0.0
+date-released: "2026-12-12"
+authors:
+  - family-names: Ghoshal
+    given-names: Rajarshi
+repository-code: "https://github.com/rajarshighoshal/deception-pressure-geometry"
+url: "https://rajarshighoshal.github.io/deception-pressure-geometry/"
+license: Apache-2.0
+abstract: >-
+  A single-model (Llama-3.1-8B-Instruct) audit of pressure-induced false commitment and
+  whether activation-space geometry can detect or correct it. Conversational pressure traces
+  a monotone one-parameter flow with a shared field direction (median Spearman 0.714,
+  cross-family cosine 0.907; descriptive, in-sample). Post-action readout is strong but
+  overwhelmingly captured by a linear probe, and pre-action warning does not beat matched
+  controls. Local chart-conditioned selection corrects deceptive structured actions inside
+  an oracle-routed saved field (599/600 fixed, 1/600 honest harm), but a route-matched fixed
+  linear policy ties it, a prospectively specified natural-prose controller is refuted, and
+  learned structure does not transfer universally across constructions or tasks. The
+  repository provides the code, frozen protocols, a registered claim map, and compact
+  hash-bound evidence receipts.
+keywords:
+  - deception
+  - mechanistic interpretability
+  - activation steering
+  - representation geometry
+  - linear probes
+  - Llama-3.1-8B-Instruct
+  - AI safety

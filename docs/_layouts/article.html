@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.deck | default: page.title | strip_html | strip_newlines | escape }}">
+  <meta name="citation_title" content="Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct">
+  <meta name="citation_author" content="Ghoshal, Rajarshi">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_technical_report_institution" content="Self-published">
+  <meta name="citation_technical_report_number" content="v1.0.0">
+  <meta name="citation_abstract_html_url" content="{{ site.url }}{{ site.baseurl }}/">
   <meta name="author" content="{{ page.byline | default: 'Rajarshi Ghoshal' | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
   <meta property="og:type" content="article">
@@ -51,6 +57,21 @@
         {{ page.assistance_note }}
       </aside>
       {% endif %}
+
+      <aside class="citation-block" aria-label="How to cite">
+        <p><strong>Cite this work.</strong> Ghoshal, Rajarshi (2026). <em>Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct.</em> Technical report, v1.0.0. <a href="{{ site.url }}{{ site.baseurl }}/">{{ site.url }}{{ site.baseurl }}/</a></p>
+        <pre>@techreport{ghoshal2026geometricflow,
+  author      = {Ghoshal, Rajarshi},
+  title       = {Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in {Llama-3.1-8B-Instruct}},
+  institution = {Self-published},
+  type        = {Technical report},
+  year        = {2026},
+  version     = {1.0.0},
+  url         = {https://rajarshighoshal.github.io/deception-pressure-geometry/},
+  % TODO: replace XXXXXXX with the Zenodo DOI minted by the v1.0.0 release
+  doi         = {10.5281/zenodo.XXXXXXX}
+}</pre>
+      </aside>
     </article>
   </main>
 

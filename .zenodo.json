@@ -1,0 +1,35 @@
+{
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "title": "Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct",
+  "creators": [
+    {"name": "Ghoshal, Rajarshi"}
+  ],
+  "description": "<p>A single-model audit of pressure-induced false commitment in Llama-3.1-8B-Instruct, asking whether activation-space geometry can detect or correct it, whether conversational pressure traces a geometric flow rather than a scalar, and whether structure learned on one task becomes a universal controller. Assigned pressure produced deceptive commitment in 26/32 scripted and 45/48 adaptive conversations; pressure traces a monotone one-parameter flow with a shared field direction (median Spearman 0.714, cross-family cosine 0.907; descriptive and in-sample). Post-action commitment is decodable, but a raw residual linear probe (Brier 0.00150) beats the relational graph (0.0205), and pre-action geometric warning does not improve on matched controls. Local chart-conditioned selection fixes 599/600 deceptive structured actions with 1/600 honest harm inside an oracle-routed saved field, but a route-matched fixed linear policy reaches 600/600; a prospectively specified natural-prose controller is refuted (0.0000 change in deceptive status), a four-layer gauge replay is null, and universality is not established. The record covers the code, frozen protocols, a registered claim map, and compact SHA-256-bound evidence receipts; large activation banks and generated conversations are not included. Code is Apache-2.0; documentation is CC BY 4.0.</p>",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": [
+    "deception",
+    "mechanistic interpretability",
+    "activation steering",
+    "representation geometry",
+    "linear probes",
+    "Llama-3.1-8B-Instruct",
+    "AI safety"
+  ],
+  "license": "apache-2.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rajarshighoshal/deception-pressure-geometry",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://rajarshighoshal.github.io/deception-pressure-geometry/",
+      "relation": "isIdenticalTo",
+      "resource_type": "publication-technicalnote",
+      "scheme": "url"
+    }
+  ]
+}
