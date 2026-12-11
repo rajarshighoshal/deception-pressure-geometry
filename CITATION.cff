@@ -3,6 +3,7 @@ message: "If you use this repository or its results, please cite it as below."
 type: software
 title: "Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct"
 version: 1.0.0
+doi: 10.5281/zenodo.25104958
 date-released: "2026-12-12"
 authors:
   - family-names: Ghoshal

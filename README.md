@@ -1,6 +1,4 @@
-<!-- Zenodo DOI badge: fill in after the v1.0.0 release mints the DOI, then uncomment.
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25104958.svg)](https://doi.org/10.5281/zenodo.25104958)
 
 # Geometric Flow in Deception-Induced Activation
 
@@ -294,7 +292,6 @@ If you use this work, please cite it (GitHub's "Cite this repository" widget rea
   version     = {1.0.0},
   url         = {https://rajarshighoshal.github.io/deception-pressure-geometry/},
   note        = {Code and evidence receipts: \url{https://github.com/rajarshighoshal/deception-pressure-geometry}},
-  % TODO: replace XXXXXXX with the Zenodo DOI minted by the v1.0.0 release
-  doi         = {10.5281/zenodo.XXXXXXX}
+  doi         = {10.5281/zenodo.25104958}
 }
 ```
