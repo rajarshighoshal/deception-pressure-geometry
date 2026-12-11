@@ -25,3 +25,13 @@ notes/
 drafts/
 *.docx
 .private/
+
+# LaTeX build output (sources live in paper_src/, the built PDF is docs/paper.pdf)
+paper_src/*.aux
+paper_src/*.log
+paper_src/*.out
+paper_src/*.toc
+paper_src/*.fls
+paper_src/*.fdb_latexmk
+paper_src/*.synctex.gz
+texput.log

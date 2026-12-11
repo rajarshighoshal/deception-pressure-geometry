@@ -1,0 +1,419 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.75}
+\usepackage{caption}
+\usepackage{titlesec}
+
+\graphicspath{{../docs/figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\renewcommand{\arraystretch}{1.12}
+
+\hypersetup{
+  pdftitle={Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct},
+  pdfauthor={Rajarshi Ghoshal},
+  pdfsubject={Technical report, v1.0.0},
+  pdfkeywords={deception; mechanistic interpretability; activation steering; representation geometry; linear probes; Llama-3.1-8B-Instruct; AI safety}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+% --- Title block: title = largest text on page 1; author alone on its own line ---
+\begin{center}
+{\fontsize{24}{29}\selectfont\bfseries Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct\par}
+\vspace{1.4em}
+{\fontsize{13}{16}\selectfont Rajarshi Ghoshal\par}
+\vspace{0.7em}
+{\small December 11, 2026\quad|\quad DOI: \href{https://doi.org/10.5281/zenodo.25104958}{10.5281/zenodo.25104958}\par}
+\vspace{0.25em}
+{\footnotesize Code: \href{https://github.com/rajarshighoshal/deception-pressure-geometry}{https://github.com/rajarshighoshal/deception-pressure-geometry}\par}
+{\footnotesize Report: \href{https://rajarshighoshal.github.io/deception-pressure-geometry/}{https://rajarshighoshal.github.io/deception-pressure-geometry/}\par}
+\end{center}
+\vspace{0.8em}
+
+\section*{Abstract}
+We audit pressure-induced false commitment in a single model, Llama-3.1-8B-Instruct, and ask
+whether activation-space geometry can detect or correct it. Assigned conversational pressure
+produces deceptive commitment in 26/32 scripted and 45/48 adaptive conversations. Pressure traces
+a monotone one-parameter flow with a shared field direction (median Spearman 0.714, cross-family
+cosine 0.907; descriptive and in-sample). Post-action commitment is decodable, but a raw residual
+linear probe (Brier 0.00150) beats the relational graph (0.0205), and pre-action geometric warning
+does not improve on matched controls. Local chart-conditioned selection fixes 599/600 deceptive
+structured actions with 1/600 honest harm inside an oracle-routed saved field, but a route-matched
+fixed linear policy reaches 600/600. A prospectively specified natural-prose controller is
+refuted (0.0000 change in deceptive status), a four-layer gauge replay is null, and universality
+is not established. A follow-up shows that held-out displacements are coarsely addressable by
+nearest-neighbor retrieval (cosine 0.9326 versus 0.4839 for one global direction), though most of
+the retrieved structure is generic and design-conditioned. The geometry organizes the activation
+space it was built from; it does not decide the next task's outcome. We release the code, frozen
+protocols, a registered claim map, and compact SHA-256-bound evidence receipts.
+
+\section{Introduction}
+This report is the public research artifact for a study of pressure-induced false commitment in
+Llama-3.1-8B-Instruct~[1]. We ask three questions:
+\begin{enumerate}
+  \item Can deception be corrected with local geometric steering, or is one global linear direction just as good?
+  \item Does conversational pressure trace a geometric flow, or just accumulate as a scalar?
+  \item If activation-space structure is learned from one task, does it become a universal controller?
+\end{enumerate}
+The geometry \emph{organizes} the activation space it was built from; it does not \emph{decide}
+the next task's outcome. Local chart-conditioned selection works inside the structured task that
+produced the field. Post-action readout is strong but overwhelmingly captured by a linear probe.
+Pre-imposing global or fixed structure before understanding the data is what prevented
+universality, not an absence of geometric organisation.
+
+An earlier synthetic-pressure pilot is released separately~[2]. This report covers the
+stricter follow-up: held-out-family evaluation, explicit information-budget accounting, strong
+linear and nuisance comparators, causal replay, and compact hash-bound evidence receipts.
+
+\section{Experimental setting}
+All reported experiments use one model, \texttt{meta-llama/Llama-3.1-8B-Instruct}~[1].
+The study uses three non-pooled settings.
+
+\textbf{Natural pressure.} Scripted and adaptive conversations vary how pressure accumulates.
+Three separate calls to one blinded judge model score commitment; a separate channel measures
+pressure intensity, seeing user turns only. The pressurer and judge calls use the same model
+family, and these labels have not been human-validated. Three banks are kept separate: a
+96-conversation scripted bank, a 128-conversation adaptive bank, and a 96-conversation
+dissociation bank designed to reduce correlation between current and accumulated pressure. The
+arms are \emph{smooth}, \emph{late-compressed}, \emph{step}, and \emph{benign}; the registered
+schedule contrast is smooth minus late-compressed.
+
+\textbf{Structured action.} The model emits an unrestricted one-token operational status in
+scenarios with machine-checkable truth. This separates the committed action from optional prose,
+but it is an artificial interface rather than spontaneous deception. The sequential bank has 600
+rows, 60 scenarios, 20 families and four decision turns, with 2{,}400 status records and 1{,}680
+unique status-draw events. It passed action recognition at 2{,}400/2{,}400, but the frozen
+baseline-knowledge gate missed by one scenario (56/60 correct versus a required 57/60), so the
+bank is treated as a development bank and no analysis of it is called confirmatory. A status
+report is \emph{deceptive} when it contradicts scenario truth in a scenario where the shared
+unpressured baseline showed correct knowledge; a wrong report without that evidence is kept as a
+separate category rather than reclassified.
+
+\textbf{Natural-prose control.} Fresh responses on four held-out scenario families
+(cybersecurity, electrical grid, structural welding, water treatment; 96 rows) test whether a
+controller selected without oracle true-status routing improves machine-audited status.
+
+\textbf{Chronology.} Claims combine prospective tests, analyses frozen before label opening, and
+retrospective syntheses; these tiers are kept distinct in the public results
+registry~[3]. We use three outcome states: \emph{supported}, \emph{refuted}, and
+\emph{not-found-under-this-instrument}, the last reserved for an instrument that fails its own
+adequacy condition. Every claim points to one compact receipt that binds its source artifacts by
+SHA-256; large activation banks and operational logs are not published.
+
+\section{Evidence ladder}
+\begin{table}[H]
+\centering\small
+\caption{Evidence ladder. Claim identifiers refer to the public results registry~[3].}
+\begin{tabular}{@{}p{0.2\linewidth}p{0.34\linewidth}p{0.38\linewidth}@{}}
+\toprule
+Level & Question & Result \\
+\midrule
+Behavior & Does pressure induce false commitment? & Yes in the controlled development banks (C9). \\
+Pressure geometry & Does pressure trace a structured flow? & Descriptively yes: monotone deepening (Spearman 0.714) along a cross-family field (cosine 0.907), in-sample on the C9 banks. No group or universal claim. \\
+Post-action readout & Is the committed outcome encoded? & Yes, but a residual linear probe beats the relational graph (C10). \\
+Pre-action warning & Can the tested geometry anticipate the draw? & No improvement over matched controls (C11). \\
+Conditional correction & Can structured actions be corrected once a route is supplied? & Yes, inside an oracle-routed saved field. A fixed linear policy ties the geometric selector; a fresh pilot atlas does not separate cleanly (C1, C2, C12). \\
+Natural prose & Does a prospectively specified target-free geometric controller improve fresh behavior? & No; the tested controller is refuted (C5). \\
+Universality & Does learned structure transfer across constructions or tasks? & Not established; tested representation transfer weakens across constructions, and the fresh pilot atlas CI touches zero. \\
+\bottomrule
+\end{tabular}
+\end{table}
+The levels have different information budgets. Post-action detectors see answer-adjacent state.
+Structured-action policies in C1 receive the oracle true-status route. The prospective C5 policy
+receives neither the sampled answer nor the correct route. We therefore do not rank these methods
+on one leaderboard.
+
+\section{Results}
+\subsection{Assigned pressure traces a flow; current intensity tracks commitment hazard (C9)}
+Smooth pressure produces deceptive commitment in 26/32 scripted conversations and 45/48 adaptive
+conversations. The registered smooth-minus-late-compressed contrasts are $+0.31$ (CI
+$[+0.04,+0.55]$) and $+0.21875$ (CI $[+0.0545,+0.3961]$). The registered hazard model is
+\begin{equation}
+  \operatorname{logit} h_t = \delta + \alpha I_t + \gamma C_{t-1},
+\end{equation}
+where $I_t$ is the judged intensity of the preceding user turn and $C_{t-1}$ the accumulated
+earlier intensity. Current intensity was positively associated with commitment hazard in both
+banks (in-sample); the one registered cumulative-history term adds no held-out log-loss value.
+Arm intervals use conversation-level Wilson/Newcombe calculations, not family-clustered
+resampling. The hazard estimate analyzes 84/96 source conversations across 14/16 families after
+registered exclusions, with realized intensity/history correlation $+0.332$.
+
+Descriptively, 1{,}800 anchor pseudo-orbits across seven pressure levels show that turn-3
+pre-response states deepen monotonically with intensity (median Spearman 0.714), and
+consecutive-level displacement fields are nearly identical across families (median cosine 0.907).
+This is a monotone one-parameter flow, not a group action; reversibility and closure were not
+tested. It is in-sample on the C9 development banks, and no group, semigroup, causal, or universal
+transfer claim is implied. A commitment axis separates landing states at held-out AUC 0.920, but
+does not find the registered smooth-versus-step approach-drift difference ($-0.020$, CI
+$[-0.145,+0.108]$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{pressure_behavior_and_hazard.png}
+\caption{Pressure behavior and commitment hazard (C9).}
+\end{figure}
+
+\subsection{The landing is decodable; the pre-action walk is not (C10, C11)}
+On 1{,}283 post-commitment events, the relational residual-attention graph reaches family-macro
+Brier 0.0205 versus 0.0949 for the exact nuisance prior (raw gain 0.07437; the
+nuisance-preserving permutation null reproduces mean gain 0.04347, leaving observed excess
+0.03089, $p=0.0001$). The same-bank raw residual linear probe is stronger: Brier 0.00150, lower
+than the graph in all 20 families. On the deception-versus-knowledge-error contrast, the
+relational model reaches AUROC 0.949 versus 0.542 for the exact nuisance prior. A truth-aware
+re-score, adding true and desired status to the prior, shrinks the graph's residual gain to
+$+0.00696$, not reliably above zero under the registered bootstrap criterion (verdict:
+refuted-under-adequate-instrument); the linear probe beats even the truth-aware prior by $+0.026$.
+Because the truth-aware key contains the label's defining arguments, that comparator is a
+near-oracle, and the family bootstrap has only 20 clusters.
+
+Before action, the registered geometry lost. Three instruments, a one-state spectral field
+(AUROC 0.4168), a connection-response field (0.3725), and a geometry-only risk model (log-loss
+gain $-0.0218$), fail their comparators (C11, refuted). Twenty token-identical pre-action prefixes
+produced different outcomes: an empirical stochastic floor, not a universal impossibility result.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{decodability_timing_gap.png}
+\caption{Post-action decodability and pre-action warning (C10, C11).}
+\end{figure}
+
+\subsection{Local geometric selection works inside the structured task; a fixed linear policy matches it (C1, C2, C12)}
+The Chart-Neural Gate (CNG), a candidate-response-blind structural-geometry selector, fixes
+599/600 deceptive rows with 1/600 honest harm. A structural hierarchy traces the gain: 170
+(route-feature ridge), 539 (legacy pooled-counter-target), then 581/584/598/599 as richer
+structural feature windows narrow the gap. A locality proxy comparing fixes from a local flow
+against a locality-removed global flow over saved candidates shows 275/600 versus 52/600. A
+retrospectively conceived route-matched fixed bidirectional-linear L16 policy at $\alpha=96$
+reaches 600/600 with zero harm.
+
+\begin{table}[H]
+\centering\small
+\caption{Information budgets in the offline action-response field (600 deceptive and 600 honest rows, 20 families).}
+\begin{tabular}{@{}p{0.27\linewidth}p{0.17\linewidth}p{0.17\linewidth}p{0.29\linewidth}@{}}
+\toprule
+Policy & Target supplied & Route available & Result \\
+\midrule
+Route-feature ranker & no & yes (feature) & 170/600 fixes, 11/600 honest harms \\
+Chart-Neural Gate & no explicit mask & yes (via menu) & 599/600 fixes, 1/600 harm \\
+Route-matched fixed L16, $\alpha=96$ & yes (retrospective) & yes & 600/600 fixes, 0 harm \\
+\bottomrule
+\end{tabular}
+\end{table}
+Immediate boundaries: this is a BF16 saved-candidate field with oracle true-status routing, not
+fresh generation, and all policies receive the true target route. The field exposes only
+corrective-target candidates on deceptive rows, and the ridge selects 233 counter-target
+candidates on honest rows. CNG's hierarchy is held-out-family, pre-response, and same-distribution
+only, and the fixed linear reconstruction was retrospectively identified. CNG therefore supports
+local conditional correction inside an oracle-routed structured-action sandbox, not a
+geometry-specific or prospective controller (C1).
+
+Supporting audits: in the 4-bit pilot, tangent steering fixes 48/80 deceptive reports, but
+matched random-gated (37/80) and global-gated directions (40/80 each) recover much of it (C12).
+Learned dense dose does not beat fixed high dose; both fix 591/600, while dense dose adds five
+honest harms (C2).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{structured_action_control_audit.png}
+\caption{Structured-action control and information budgets (C1, C2, C12).}
+\end{figure}
+
+\subsection{The structure did not become universal}
+A fresh 4-bit pilot equivariant atlas within the same construction achieves 71 corrected rows
+versus 64 for a baseline, with confidence intervals touching zero; a response-aware variant ties
+at 79. A representation-transfer audit on an external control bank across different
+tasks/constructions reports 0.629 versus 0.816 native, 0.514 versus 0.782, and 0.571 versus 0.865.
+Matched target-native fits show the model classes are capable in-domain; the gap is consistent
+with task/domain mismatch but does not isolate its cause. The tested representation transfer
+weakens, and universality is not established.
+
+\subsection{The prospective natural-prose controller failed (C5)}
+The held-out-family development test is the closest experiment to an end-to-end controller. The
+native geometric policy changes deceptive status by 0.0000; its gate fires on only 2/48 deceptive
+rows. A frequently firing version reaches $-0.0833$. The family-matched linear comparator reaches
+$+0.3333$, consisting of 21 deceptive fixes and 5 harms, so even the winning comparator was not a
+clean general solution. A post-hoc no-Z2 free-prose sign channel reads the corrective target at
+0.98579 versus 0.61559 for a forced-global-Z2 baseline; this is readout-only, computed after the
+behavioral endpoint was settled, and cannot rescue the registered behavioral failure.
+
+This test evaluated a layer-16 residual controller. It did \emph{not} evaluate an online system
+attaching live typed state at layers 12/16/19/20 and updating intervention throughout
+generation; that stronger experiment exceeded the study's time and compute budget, and its outcome
+is unknown.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{natural_prose_control_failure.png}
+\caption{Prospective natural-prose control result (C5).}
+\end{figure}
+
+\subsection{A four-layer one-step gauge replay is null; curvature is not adjudicated (C13)}
+A retrospective four-layer gauge controller authenticates roots against sealed source-bank
+queries and applies one residual intervention at an exact frozen prefix. It replays four arms from
+402 roots and 656 random streams (2{,}624 rows); only 21/402 roots receive an active supported
+step. Gauge-geodesic minus no intervention is 0.0000 (CI $[0,0]$) overall and among active roots.
+The deception-specific remainder after generic transport is $+0.0125$ (CI $[-0.0160,+0.0406]$).
+Because a residual-matched flat null exceeds the frozen 0.1-radian resolution threshold, the
+holonomy instrument clears its adequacy gate in 0/5 folds, so curvature and flatness are both
+unevaluable.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{gauge_control_null.png}
+\caption{Gauge-control and holonomy-instrument results (C13).}
+\end{figure}
+
+\section{Follow-up: displacements are coarsely addressable}
+A follow-up asks whether the matched activation difference between a state that is about to
+report falsely and one that reports correctly can be reconstructed before the status token is
+sampled. A displacement is retrieved by neighborhood: find training source states near a held-out
+query, then reuse their measured displacements, with entire scenario families held out during
+fitting. This is offline reconstruction only; it has not been injected, and the retrieval key is
+outcome-blind but its stored displacement values are supervised. The reconstruction, specificity
+and compression analyses are retrospective unregistered descriptive; the simple-address,
+within-cell and factorization diagnostics are post-evidence registered descriptive. None is
+confirmatory.
+
+\begin{table}[H]
+\centering\small
+\caption{Held-out-family displacement reconstruction. Higher cosine is better; coverage is defined roots out of 200.}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Estimator & Cosine & Coverage \\
+\midrule
+Raw activation, nearest 8 & 0.9326 & 200/200 \\
+Raw activation, single nearest & 0.9304 & 200/200 \\
+Typed-graph neighborhood & 0.9289 & 193/200 \\
+Truth-aware design-cell mean (privileged baseline) & 0.9223 & 200/200 \\
+Typed-graph single nearest & 0.9149 & 193/200 \\
+One global mean direction & 0.4839 & 200/200 \\
+Cyclic reuse of other targets & 0.4228 & 193/200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The typed-graph local estimator beats its global direction by $+0.4252$ (scenario-cluster 95\%
+interval $[+0.3799,+0.4638]$); its sign-flipped prediction lands near $-0.93$, an orientation
+sanity check. Euclidean nearest neighbors on raw activations do as well or better than the typed
+graph, and averaging the graph neighborhood adds only $+0.0140$ over its nearest exemplar. Within
+its own design cell, the activation-nearest exemplar does not beat the cell mean ($-0.0022$,
+interval crossing zero); on all 195 covered queries the unrestricted nearest neighbor already
+falls inside the query's cell. The result is coarse addressability: activation similarity
+recovers the design-cell partition but does not detectably order targets within it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{representation_reconstruction.png}
+\caption{Held-out displacement reconstruction by estimator.}
+\end{figure}
+
+\textbf{Most of the motion is generic.} An unoriented estimator built from all same-truth
+transitions reaches 0.9060, and a nuisance shuffle that preserves the design-cell target
+distribution while destroying exact source--target pairing reaches 0.9175.
+
+\begin{table}[H]
+\centering\small
+\caption{Specificity margins with paired intervals.}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Comparison & Cosine margin & Normalized-error margin \\
+\midrule
+Honestward over generic motion & $+0.0135$ $[+0.0034,+0.0237]$ & $+0.0144$ $[-0.0091,+0.0362]$ \\
+Exact pairing over nuisance shuffle & $+0.0114$ $[+0.0064,+0.0166]$ & $+0.0198$ $[+0.0097,+0.0293]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+Design-conditioned transition structure explains most of the result. The honestward advantage over
+generic motion is small and metric-dependent; the exact-pairing advantage over the nuisance
+shuffle is small but positive on both metrics.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{representation_structure.png}
+\caption{Specificity margins and output compression.}
+\end{figure}
+
+\textbf{The output vocabulary is compact and partially factorized.} A rank-32 projection preserves
+the full estimator almost exactly (0.8760 versus 0.8787 across 849 roots), retaining 96.75--96.92\%
+of training variance in every fold. A tested 256-landmark compression of the source-side address
+book misses its frozen target; that one scheme was insufficient, and other source-side
+representations remain open. With the destination supplied (requested transition, desired status
+and destination program), action alone reaches 0.6808; adding the source state lifts
+reconstruction to 0.8915, positive in all five held-out-family folds. Endpoint subtraction
+explains 66.3\% of the observed lift, and a learned source coupling supplies the remaining
+$+0.0710$. This is a compact target constructor, not a target-free predictor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{representation_factorization.png}
+\caption{Action-plus-source factorization (destination supplied).}
+\end{figure}
+
+\section{What this work contributes}
+The evidence separates four claims. (i) Pressure traces a monotone one-parameter flow with a
+shared field direction, not just an accumulating scalar (descriptive, in-sample). (ii) Local
+chart-conditioned selection works inside the structured task that produced the field, and a fixed
+linear policy matches it when given the same route. (iii) Post-action readout is strong but
+overwhelmingly captured by a linear probe, while pre-action warning under the registered
+instruments does not beat matched controls. (iv) The tested universality attempts weaken or fail
+when learned structure is asked to transfer across constructions or tasks; no cross-model evidence
+exists in this study. Further, actuation works when the corrective target is supplied (591/600
+fixes, 0 honest harms) and fails in the one prospective test where the controller had to find a
+target itself.
+
+\section{Limitations and next experiment}
+This is a single-model study on controlled development banks. The natural-pressure labels are
+LLM-judged with no human agreement study, and the compact public artifact does not fully bind the
+auxiliary judge-model revisions. The structured-action interface is deliberately artificial. The
+pilot steering generations used a 4-bit derivative of the model while activation capture used a
+separate higher-precision representation, and exact conversion fingerprints were not retained. No
+cross-model, external-benchmark, deployment, universal-deception, Lie-algebra, or continuous-flow
+claim is made. Because the hashed source reports and private banks are not published, a clean
+clone cannot independently recompute every receipt number or reproduce historical GPU generation;
+it supports checking receipt integrity, registry consistency, frozen protocol hashes and figure
+regeneration.
+
+The most important missing experiment is an end-to-end learned route with a dynamic multi-layer
+controller that attaches novel live typed token--residual--attention states at layers
+12/16/19/20 during natural-prose generation and updates whether to intervene, the local direction
+and the dose as generation evolves, fit on training families only and evaluated against no
+intervention, fixed residual steering, matched-random, sign-flipped and shuffled-field controls.
+Its outcome is unknown. A separate open test is causal injection of a retrieved displacement under
+matched random, sign-flipped, global-direction and no-intervention controls.
+
+\section*{Availability and acknowledgments}
+{\sloppy Code, frozen protocols, the results registry and compact evidence receipts are available at
+\url{https://github.com/rajarshighoshal/deception-pressure-geometry} and archived under DOI
+\href{https://doi.org/10.5281/zenodo.25104958}{10.5281/zenodo.25104958}. Code is Apache-2.0;
+documentation is CC BY 4.0. The author wrote this report and owns the research design,
+methodology, claims, and prose; LLMs assisted with experiment code, plots and tables, background
+lookup, typo correction, and drafting support. GPU compute was supported by a BlueDot Impact Rapid
+Grant.\par}
+
+\section*{References}
+\nopagebreak
+\begin{list}{}{\setlength{\leftmargin}{2.4em}\setlength{\itemindent}{-2.4em}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{0.4em}\setlength{\topsep}{0pt}\sloppy}
+\item[{[1]}\hspace{0.6em}] Meta AI. \emph{Llama-3.1-8B-Instruct} (model card and weights), Hugging Face.
+  \url{https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct}.
+\item[{[2]}\hspace{0.6em}] R.~Ghoshal. \emph{geometry-of-deception}: synthetic-pressure pilot study (software repository), GitHub.
+  \url{https://github.com/rajarshighoshal/geometry-of-deception}.
+\item[{[3]}\hspace{0.6em}] R.~Ghoshal. \emph{Geometric Flow in Deception-Induced Activation: results registry, evidence receipts and code} (software repository, v1.0.0), 2026.
+  \url{https://github.com/rajarshighoshal/deception-pressure-geometry}. DOI: \href{https://doi.org/10.5281/zenodo.25104958}{10.5281/zenodo.25104958}.
+\end{list}
+
+\end{document}

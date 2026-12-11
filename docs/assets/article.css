@@ -182,6 +182,12 @@ h1 {
   line-height: 1.48;
 }
 
+.report-link {
+  margin: 1rem 0 0;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
 .byline {
   position: relative;
   z-index: 1;

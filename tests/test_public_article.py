@@ -160,3 +160,49 @@ def test_pages_configuration_targets_the_project_site() -> None:
 
     assert 'url: "https://rajarshighoshal.github.io"' in config
     assert 'baseurl: "/deception-pressure-geometry"' in config
+
+
+PAGES_ROOT = "https://rajarshighoshal.github.io/deception-pressure-geometry"
+STUDY_TITLE = (
+    "Geometric Flow in Deception-Induced Activation: A cross-experiment audit of "
+    "pressure-induced false commitment in Llama-3.1-8B-Instruct"
+)
+
+
+def test_layout_carries_exact_highwire_scholar_tags() -> None:
+    layout = LAYOUT.read_text(encoding="utf-8")
+
+    for tag in (
+        f'<meta name="citation_title" content="{STUDY_TITLE}">',
+        '<meta name="citation_author" content="Ghoshal, Rajarshi">',
+        '<meta name="citation_publication_date" content="2026/12/11">',
+        f'<meta name="citation_pdf_url" content="{PAGES_ROOT}/paper.pdf">',
+        '<meta name="citation_doi" content="10.5281/zenodo.25104958">',
+    ):
+        assert layout.count(tag) == 1, tag
+
+
+def test_pdf_is_linked_visibly_and_shipped_beside_the_landing_page() -> None:
+    layout = LAYOUT.read_text(encoding="utf-8")
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    pdf = REPO_ROOT / "docs" / "paper.pdf"
+
+    assert layout.count("[Download Technical Report (PDF)]") == 1
+    assert "relative_url }}\">[Download Technical Report (PDF)]" in layout
+    assert "[Download Technical Report (PDF)](docs/paper.pdf)" in readme
+    assert pdf.is_file()
+    assert pdf.read_bytes().startswith(b"%PDF-")
+    assert pdf.stat().st_size < 5 * 1024 * 1024
+    # Jekyll copies it verbatim only if it is not excluded from the site.
+    config = (REPO_ROOT / "docs" / "_config.yml").read_text(encoding="utf-8")
+    assert "paper.pdf" not in config
+
+
+def test_latex_sources_are_tracked_but_build_junk_is_ignored() -> None:
+    ignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+
+    assert (REPO_ROOT / "paper_src" / "paper.tex").is_file()
+    for pattern in ("paper_src/*.aux", "paper_src/*.log", "paper_src/*.out"):
+        assert pattern in ignore
+    assert "paper_src/paper.tex" not in ignore
+    assert "docs/paper.pdf" not in ignore

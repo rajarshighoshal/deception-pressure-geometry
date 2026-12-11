@@ -1,5 +1,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25104958.svg)](https://doi.org/10.5281/zenodo.25104958)
 
+[Download Technical Report (PDF)](docs/paper.pdf)
+
 # Geometric Flow in Deception-Induced Activation
 
 ## A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct

@@ -7,10 +7,11 @@
   <meta name="description" content="{{ page.deck | default: page.title | strip_html | strip_newlines | escape }}">
   <meta name="citation_title" content="Geometric Flow in Deception-Induced Activation: A cross-experiment audit of pressure-induced false commitment in Llama-3.1-8B-Instruct">
   <meta name="citation_author" content="Ghoshal, Rajarshi">
-  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_publication_date" content="2026/12/11">
   <meta name="citation_technical_report_institution" content="Self-published">
   <meta name="citation_technical_report_number" content="v1.0.0">
   <meta name="citation_doi" content="10.5281/zenodo.25104958">
+  <meta name="citation_pdf_url" content="https://rajarshighoshal.github.io/deception-pressure-geometry/paper.pdf">
   <meta name="citation_abstract_html_url" content="{{ site.url }}{{ site.baseurl }}/">
   <meta name="author" content="{{ page.byline | default: 'Rajarshi Ghoshal' | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ site.baseurl }}/">
@@ -34,6 +35,7 @@
       <a class="brand" href="{{ '/' | relative_url }}">Deception Pressure Geometry</a>
       <nav aria-label="Research resources">
         <a href="https://github.com/rajarshighoshal/deception-pressure-geometry">Code</a>
+        <a href="{{ '/paper.pdf' | relative_url }}">Technical Report (PDF)</a>
         <a href="https://github.com/rajarshighoshal/deception-pressure-geometry/blob/main/docs/results_registry.yaml">Evidence</a>
       </nav>
     </div>
@@ -47,6 +49,7 @@
         <h1>{{ page.title }}</h1>
         {% if page.deck %}<p class="deck">{{ page.deck }}</p>{% endif %}
         {% if page.byline %}<p class="byline">{{ page.byline }}</p>{% endif %}
+        <p class="report-link"><a href="{{ '/paper.pdf' | relative_url }}">[Download Technical Report (PDF)]</a> · DOI <a href="https://doi.org/10.5281/zenodo.25104958">10.5281/zenodo.25104958</a></p>
       </header>
 
       <div class="article-body">
