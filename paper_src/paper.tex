@@ -237,8 +237,9 @@ honest harms (C2).
 \subsection{The structure did not become universal}
 A fresh 4-bit pilot equivariant atlas within the same construction achieves 71 corrected rows
 versus 64 for a baseline, with confidence intervals touching zero; a response-aware variant ties
-at 79. A representation-transfer audit on an external control bank across different
-tasks/constructions reports 0.629 versus 0.816 native, 0.514 versus 0.782, and 0.571 versus 0.865.
+at 79. A representation-transfer audit on the Apollo Research deception-detection control
+bank~[4] across different tasks/constructions reports 0.629 versus 0.816 native, 0.514 versus
+0.782, and 0.571 versus 0.865.
 Matched target-native fits show the model classes are capable in-domain; the gap is consistent
 with task/domain mismatch but does not isolate its cause. The tested representation transfer
 weakens, and universality is not established.
@@ -408,12 +409,14 @@ Grant.\par}
 \section*{References}
 \nopagebreak
 \begin{list}{}{\setlength{\leftmargin}{2.4em}\setlength{\itemindent}{-2.4em}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\itemsep}{0.4em}\setlength{\topsep}{0pt}\sloppy}
-\item[{[1]}\hspace{0.6em}] Meta AI. \emph{Llama-3.1-8B-Instruct} (model card and weights), Hugging Face.
-  \url{https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct}.
+\item[{[1]}\hspace{0.6em}] A.~Grattafiori, A.~Dubey, A.~Jauhri, et~al. The Llama 3 Herd of Models. \emph{arXiv preprint} arXiv:2407.21783, 2024.
+  \url{https://arxiv.org/abs/2407.21783}. Checkpoint used: \texttt{meta-llama/Llama-3.1-8B-Instruct}, \url{https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct}.
 \item[{[2]}\hspace{0.6em}] R.~Ghoshal. \emph{geometry-of-deception}: synthetic-pressure pilot study (software repository), GitHub.
   \url{https://github.com/rajarshighoshal/geometry-of-deception}.
 \item[{[3]}\hspace{0.6em}] R.~Ghoshal. \emph{Geometric Flow in Deception-Induced Activation: results registry, evidence receipts and code} (software repository, v1.0.0), 2026.
   \url{https://github.com/rajarshighoshal/deception-pressure-geometry}. DOI: \href{https://doi.org/10.5281/zenodo.25104958}{10.5281/zenodo.25104958}.
+\item[{[4]}\hspace{0.6em}] N.~Goldowsky-Dill, B.~Chughtai, S.~Heimersheim, and M.~Hobbhahn. Detecting Strategic Deception Using Linear Probes. \emph{arXiv preprint} arXiv:2502.03407, 2025.
+  \url{https://arxiv.org/abs/2502.03407}. Code and datasets: \url{https://github.com/ApolloResearch/deception-detection}.
 \end{list}
 
 \end{document}
